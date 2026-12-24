@@ -42,7 +42,7 @@ export default function Root() {
   const sheet = { presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } } as const;
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: t.bg }}><SafeAreaProvider><KeyboardProvider>
-      <StatusBar style={t.dark ? 'light' : 'dark'} />
+      {/* Remounted on a theme change: updating the prop alone left the old icon colour. */}<StatusBar key={t.dark ? 'd' : 'l'} style={t.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, animation: 'slide_from_right' }}>
         <Stack.Protected guard={s.welcomed}>
           <Stack.Screen name="(tabs)" /><Stack.Screen name="order/edit" options={{ animation: 'slide_from_bottom' }} />

@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, BackHandler, Modal, Pressable, StyleSheet, Text, TextInput, View, type PressableProps, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+import { ActivityIndicator, BackHandler, Keyboard, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type PressableProps, type ScrollViewInstance, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, FadeOut, FadeInDown, SlideInDown, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { KeyboardAvoidingView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { Icon, type IconName } from './Icon';
@@ -139,17 +139,23 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     </Modal>
   );
 }
-/** Same look as Sheet, for a route that has text fields. */
+/** Same look as Sheet, for a route that has text fields. The whole sheet rides up on the keyboard, so the field being typed in is always in view. */
 export function SheetPage({ title, children }: { title: string; children: ReactNode }) {
-  const t = useTheme(); const i = useSafeAreaInsets();
+  const t = useTheme(); const i = useSafeAreaInsets(); const scroll = useRef<ScrollViewInstance>(null); const y = useRef(0);
+  useEffect(() => {
+    const h = Keyboard.addListener('keyboardDidShow', e => { setTimeout(() => {
+      const f = TextInput.State.currentlyFocusedInput(); if (!f) return;
+      f.measureInWindow((_x, top, _w, height) => { const over = top + height + 16 - e.endCoordinates.screenY; if (over > 0) scroll.current?.scrollTo({ y: y.current + over, animated: true }); });
+    }, 120); }); return () => h.remove();
+  }, []);
   return (
-    <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end', paddingTop: i.top + 16 }}>
       <Pressable accessibilityLabel={L('වහන්න', 'Close')} onPress={back} style={[StyleSheet.absoluteFill, { backgroundColor: t.scrim }]} />
-      <Animated.View entering={SlideInDown.duration(260)} style={{ backgroundColor: t.bg, borderTopLeftRadius: 32, borderTopRightRadius: 32, maxHeight: '92%', overflow: 'hidden' }}>
+      <Animated.View entering={SlideInDown.duration(260)} style={{ backgroundColor: t.bg, borderTopLeftRadius: 32, borderTopRightRadius: 32, flexShrink: 1, overflow: 'hidden' }}>
         <Row style={{ paddingHorizontal: 18, paddingTop: 18, paddingBottom: 6 }}><T v="lg" w="b" style={{ flex: 1 }}>{title}</T><IconBtn id="close" name="X" label={L('වහන්න', 'Close')} size={42} onPress={back} /></Row>
-        <KeyboardAwareScrollView bottomOffset={90} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: i.bottom + 22 }}>{children}</KeyboardAwareScrollView>
+        <ScrollView ref={scroll} onScroll={e => { y.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: i.bottom + 22 }}>{children}</ScrollView>
       </Animated.View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

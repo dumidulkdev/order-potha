@@ -17,12 +17,17 @@ Date: tomorrow'"
 flow e2e/2-order.yaml
 flow e2e/3-typed.yaml
 flow e2e/3b-photo.yaml
+flow e2e/3c-camera.yaml
+adb shell mkdir -p /sdcard/Documents/Shop
+flow e2e/3d-files.yaml
+{ echo "=== saved on phone / csv"; adb shell "ls -l /sdcard/Documents/Shop /sdcard/Documents"; adb shell "cat /data/data/$APP/cache/orders-*.csv"; } | tee -a shots/result.txt
+adb shell "rm -f /data/data/$APP/cache/order-potha-*.zip"
 
 # Reminders: are they queued, and does one really arrive? Move the clock to just before tomorrow's 07:30 summary.
 echo "=== alarms: $(adb shell dumpsys alarm | grep -c "$APP")" | tee -a shots/result.txt
 adb shell am force-stop com.google.android.apps.messaging 2>/dev/null
 adb shell input keyevent HOME; adb shell settings put global auto_time 0
-NEXT=$(date -d "$(adb shell date +%Y-%m-%d | tr -d '') +1 day" +%m%d); YEAR=$(date -d "$(adb shell date +%Y-%m-%d | tr -d '') +1 day" +%Y)
+NEXT=$(date -d "$(adb shell date +%Y-%m-%d | tr -d '\r') +1 day" +%m%d); YEAR=$(date -d "$(adb shell date +%Y-%m-%d | tr -d '\r') +1 day" +%Y)
 adb shell "date ${NEXT}0729${YEAR}.40"; adb shell date | tee -a shots/result.txt
 for i in $(seq 1 24); do sleep 10; if adb shell dumpsys notification --noredact | grep -A40 "pkg=$APP" | grep -E "android.title|android.text" | tee /tmp/n.txt | grep -q .; then break; fi; done
 { echo "=== notification after $((i*10))s"; cat /tmp/n.txt; } | tee -a shots/result.txt

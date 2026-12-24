@@ -1,0 +1,22 @@
+appId: lk.orderpotha.app
+---
+- launchApp
+- extendedWaitUntil: { visible: { id: new-order }, timeout: 30000 }
+- tapOn: { id: new-order }
+- tapOn: { id: name }
+- inputText: Photo Order
+- hideKeyboard
+- tapOn: { id: photo }
+- extendedWaitUntil: { visible: "Take one now", timeout: 5000 }
+- tapOn: "Take one now"
+- waitForAnimationToEnd
+- tapOn: { text: "(NEXT|Next|While using the app)", optional: true }
+- takeScreenshot: shots/34-camera
+- tapOn: { id: ".*shutter_button.*" }
+- extendedWaitUntil: { visible: { id: ".*done_button.*" }, timeout: 15000 }
+- tapOn: { id: ".*done_button.*" }
+- extendedWaitUntil: { visible: { id: save-order }, timeout: 20000 }
+- waitForAnimationToEnd
+- tapOn: { id: save-order }
+- extendedWaitUntil: { visible: { id: advance-status }, timeout: 10000 }
+- takeScreenshot: shots/35-photo-order

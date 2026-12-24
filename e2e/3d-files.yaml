@@ -1,0 +1,18 @@
+appId: lk.orderpotha.app
+---
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-more }, timeout: 30000 }
+- tapOn: { id: tab-more }
+- tapOn: { id: go-settings }
+- tapOn: { id: save-phone }
+- waitForAnimationToEnd
+- takeScreenshot: shots/36-folder
+- tapOn: { text: "Documents", optional: true }
+- tapOn: { text: "Shop", optional: true }
+- tapOn: "(?i)use this folder"
+- tapOn: "(?i)allow"
+- extendedWaitUntil: { visible: "Backup saved", timeout: 10000 }
+- takeScreenshot: shots/37-saved
+- tapOn: { id: csv }
+- waitForAnimationToEnd
+- takeScreenshot: shots/38-csv
