@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "ඕඩර් පොත",
+    "slug": "order-potha",
+    "scheme": "orderpotha",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "lk.orderpotha.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0E3B2E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.SYSTEM_ALERT_WINDOW"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#0E3B2E" }],
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#0E7A53" }],
+      ["expo-sharing", { "android": { "enabled": true, "singleShareMimeTypes": ["text/plain"], "multipleShareMimeTypes": [] } }],
+      ["expo-image-picker", { "microphonePermission": false, "cameraPermission": "පොතේ පිටුවේ photo එකක් order එකට අමුණන්න" }]
+    ],
+    "experiments": { "typedRoutes": false, "reactCompiler": false }
+  }
+}

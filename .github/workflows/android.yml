@@ -1,0 +1,65 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: { group: apk, cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Checks
+        run: npm run check --if-present
+      - run: npx expo prebuild -p android --no-install
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+      - name: Phone APK (without the emulator-only x86_64 code)
+        run: |
+          mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/test.apk
+          cp out/test.apk out/tmp.apk && zip -q -d out/tmp.apk 'lib/x86_64/*'
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -P 16 -f 4 out/tmp.apk out/order-potha-unsigned.apk && rm out/tmp.apk
+          $BT/zipalign -c -P 16 4 out/order-potha-unsigned.apk && ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out, retention-days: 5 }
+  phone-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash && echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash e2e/run.sh
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p pub && cp -r shots pub/ 2>/dev/null || true
+          cp out/order-potha-unsigned.apk pub/ || true
+          cd pub && git init -q -b ci-out && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "results ${GITHUB_SHA}" 
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-out
