@@ -19,4 +19,12 @@ appId: lk.orderpotha.app
 - waitForAnimationToEnd
 - tapOn: { id: save-order }
 - extendedWaitUntil: { visible: { id: advance-status }, timeout: 10000 }
+- assertVisible: "No price yet"
 - takeScreenshot: shots/35-photo-order
+- tapOn: { id: advance-status }
+- waitForAnimationToEnd
+- tapOn: { id: advance-status }
+- extendedWaitUntil: { visible: "This order has no price", timeout: 8000 }
+- takeScreenshot: shots/39-no-price
+- tapOn: { id: ask-yes }
+- extendedWaitUntil: { visible: { id: save-order }, timeout: 8000 }

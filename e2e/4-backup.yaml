@@ -10,6 +10,7 @@ appId: lk.orderpotha.app
 - back
 - scrollUntilVisible: { element: { id: dark } }
 - tapOn: { id: dark }
+- waitForAnimationToEnd
 - takeScreenshot: shots/22-settings-dark
 - scrollUntilVisible: { element: { id: lang-si }, direction: UP }
 - tapOn: { id: lang-si }

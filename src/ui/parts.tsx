@@ -70,7 +70,7 @@ export const OrderCard = React.memo(function OrderCard({ o }: { o: Order }) {
         <Row style={{ alignItems: 'flex-start', gap: 12 }}>
           <Thumb photo={p?.photo ?? o.photos[0]} size={54} icon={o.address ? 'Package' : 'ShoppingBag'} />
           <View style={{ flex: 1 }}><T w="b" n={1} style={{ fontSize: 17, lineHeight: 25 }}>{o.name}</T><T v="sm" c="sub" n={1}>{itemsLine(o) || L('Photo එකේ තියෙනවා', 'See the photo')}</T></View>
-          <View style={{ alignItems: 'flex-end' }}><T w="b" style={{ fontSize: 16.5 }}>{rs(orderTotal(o))}</T><T v="xs" w="s" c={isClosed(o.status) ? 'sub' : bal > 0 ? 'coral' : 'green'}>{isClosed(o.status) ? `#${o.no}` : bal > 0 ? (bal < orderTotal(o) ? L(`ඉතුරු ${rs(bal)}`, `${rs(bal)} left`) : L('ගෙවලා නෑ', 'Unpaid')) : L('ගෙව්වා', 'Paid')}</T></View>
+          <View style={{ alignItems: 'flex-end' }}><T w="b" style={{ fontSize: 16.5 }}>{rs(orderTotal(o))}</T><T v="xs" w="s" c={isClosed(o.status) ? 'sub' : !orderTotal(o) ? 'amber' : bal > 0 ? 'coral' : 'green'}>{isClosed(o.status) ? `#${o.no}` : !orderTotal(o) ? L('ගාන දාලා නෑ', 'No price yet') : bal > 0 ? (bal < orderTotal(o) ? L(`ඉතුරු ${rs(bal)}`, `${rs(bal)} left`) : L('ගෙවලා නෑ', 'Unpaid')) : L('ගෙව්වා', 'Paid')}</T></View>
         </Row>
         {isClosed(o.status) ? null : <View style={{ marginTop: 14 }}><Track o={o} /></View>}
         <Row style={{ marginTop: 13, justifyContent: 'space-between', minHeight: 40 }}>{duePill(o)}{nx ? <Btn small id={`next-${o.no}`} title={stepName(nx)} icon={nx === 'ready' ? 'Package' : nx === 'sent' ? 'Truck' : 'Check'} kind="soft" onPress={() => moveTo(o, nx)} /> : null}</Row>

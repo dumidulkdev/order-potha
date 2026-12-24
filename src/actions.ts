@@ -1,6 +1,7 @@
+import { router } from 'expo-router';
 import type { Order, Payment, Status } from './lib/types';
 import { getSnap, L, put, remove, uid } from './store';
-import { balanceOf, isClosed, rs } from './lib/core';
+import { balanceOf, isClosed, orderTotal, rs } from './lib/core';
 import { dayOf } from './lib/dates';
 import { ask, attempt, toast } from './ui/kit';
 import { success } from './services';
@@ -23,6 +24,10 @@ export function moveTo(order: Order, to: Status) {
     yes: L('ඔව්, ලැබුණා', 'Yes, received'), no: L('නෑ, ණයට', 'No, on credit'),
     onYes: () => apply(o, to, { id: uid(), kind: 'payment', updatedAt: 0, customerId: o.customerId, orderId: o.id, amount: b, date: today(), method: o.status === 'sent' ? 'cod' : 'cash', createdAt: Date.now() }),
     onNo: () => apply(o, to),
+  });
+  if (to === 'done' && !orderTotal(o)) return ask({
+    title: L('මේ order එකට ගාන දාලා නෑ', 'This order has no price'), text: L('ගාන නැතුව ලාභයට හෝ ණය පොතට එන්නේ නෑ.', "Without one it won't show in your profit or debt book."),
+    yes: L('ගාන දාන්න', 'Add the price'), no: L('එහෙම්ම දුන්නා', 'Hand over anyway'), onYes: () => router.push(`/order/edit?id=${o.id}`), onNo: () => apply(o, to),
   });
   if (isClosed(to)) return ask({
     title: to === 'returned' ? L('Order එක ආපහු ආවද?', 'Did this order come back?') : L('Order එක අවලංගු කරනවද?', 'Cancel this order?'),
