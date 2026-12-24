@@ -1,0 +1,25 @@
+appId: lk.orderpotha.app
+---
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-more }, timeout: 30000 }
+- tapOn: { id: tab-more }
+- tapOn: { id: go-products }
+- tapOn: { id: prod-Candle }
+- tapOn: { id: gallery }
+- waitForAnimationToEnd
+- takeScreenshot: shots/27-gallery
+- tapOn: { text: ".*(Photo taken|cake).*", index: 0 }
+- extendedWaitUntil: { visible: { id: save }, timeout: 15000 }
+- waitForAnimationToEnd
+- takeScreenshot: shots/28-product-photo
+- tapOn: { id: save }
+- extendedWaitUntil: { visible: { id: prod-Candle }, timeout: 10000 }
+- takeScreenshot: shots/29-products-photo
+- tapOn: { id: back }
+- tapOn: { id: tab-orders }
+- tapOn: { id: order-2 }
+- tapOn: { id: message }
+- extendedWaitUntil: { visible: { id: send }, timeout: 8000 }
+- tapOn: { id: send }
+- waitForAnimationToEnd
+- takeScreenshot: shots/30-whatsapp-missing

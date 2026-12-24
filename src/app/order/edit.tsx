@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, Pressable, View } from 'react-native';
+import { BackHandler, Keyboard, Pressable, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Image } from 'expo-image';
 import { ask, attempt, back, Btn, Card, failed, Field, Head, IconBtn, MoneyField, Page, Row, Sheet, T, Tap, Thumb, toast } from '../../ui/kit';
@@ -44,7 +44,7 @@ export default function Edit() {
 
   const save = () => {
     if (saved.current) return; const e = { name: who.name.trim() ? undefined : L('නම දාන්න', 'Enter a name'), phone: who.phone.trim() && !normPhone(who.phone) ? L('අංකය හරිද බලන්න', 'Check this number') : undefined, items: items.length || photos.length ? undefined : L('බඩුවක් හෝ photo එකක් දාන්න', 'Add an item or a photo'), total: num(discount) > r2(items.reduce((a, i) => a + i.qty * i.price, 0) + num(delivery)) ? L('අඩු කරපු ගාන එකතුවට වඩා වැඩියි', 'The discount is more than the total') : undefined };
-    setErr(e); const first = e.name || e.phone || e.items || e.total; if (first) return toast(first);
+    setErr(e); const first = e.name || e.phone || e.items || e.total; if (first) { Keyboard.dismiss(); return toast(first); }
     const oid = old?.id ?? uid();
     if (!attempt(() => {
       const { customer: c, changed } = resolveCustomer({ ...who, address }); const latest = old && getSnap().data.order.find(o => o.id === old.id);

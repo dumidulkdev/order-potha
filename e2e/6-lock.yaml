@@ -1,0 +1,22 @@
+appId: lk.orderpotha.app
+---
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-more }, timeout: 30000 }
+- tapOn: { id: tab-more }
+- tapOn: { id: go-settings }
+- scrollUntilVisible: { element: { id: lock } }
+- tapOn: { id: lock }
+- waitForAnimationToEnd
+- takeScreenshot: shots/31-lock-prompt
+- inputText: "1234"
+- pressKey: Enter
+- waitForAnimationToEnd
+- stopApp
+- launchApp
+- waitForAnimationToEnd
+- takeScreenshot: shots/32-locked
+- assertNotVisible: { id: tab-more }
+- inputText: "1234"
+- pressKey: Enter
+- extendedWaitUntil: { visible: { id: tab-more }, timeout: 15000 }
+- takeScreenshot: shots/33-unlocked

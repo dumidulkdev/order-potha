@@ -170,7 +170,7 @@ export function Overlays() {
   return (
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
       {m ? (
-        <Animated.View key={m.key} entering={FadeInDown.duration(200)} exiting={FadeOut.duration(150)} accessibilityLiveRegion="polite" style={{ position: 'absolute', top: i.top + 10, left: 18, right: 18, backgroundColor: m.bad ? '#8E2812' : t.dark ? '#24332C' : t.bar, borderRadius: 18, paddingLeft: 16, paddingRight: 8, paddingVertical: 8, minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: 10, elevation: 8 }}>
+        <Animated.View key={m.key} entering={FadeInDown.duration(200)} exiting={FadeOut.duration(150)} accessibilityLiveRegion="polite" style={{ position: 'absolute', bottom: i.bottom + 112, left: 18, right: 18, backgroundColor: m.bad ? '#8E2812' : t.dark ? '#24332C' : t.bar, borderRadius: 18, paddingLeft: 16, paddingRight: 8, paddingVertical: 8, minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: 10, elevation: 8 }}>
           <Icon name={m.bad ? 'WarningCircle' : 'CheckCircle'} size={22} color={m.bad ? '#FFD9CE' : '#7FE3B4'} weight="fill" /><Text style={{ flex: 1, color: '#fff', fontFamily: font.m, fontSize: 14.5, lineHeight: 21 }}>{m.text}</Text>
           {m.undo ? <Pressable testID="undo" accessibilityRole="button" onPress={() => { m.undo!(); setM(null); }} style={{ padding: 10 }}><Text style={{ color: '#7FE3B4', fontFamily: font.b, fontSize: 14.5, lineHeight: 21 }}>{L('ආපහු', 'Undo')}</Text></Pressable> : null}
         </Animated.View>) : null}
