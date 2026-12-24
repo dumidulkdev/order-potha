@@ -1,0 +1,45 @@
+appId: lk.orderpotha.app
+---
+# run.sh has just shared a customer's message to the app
+- extendedWaitUntil: { visible: { id: read }, timeout: 30000 }
+- takeScreenshot: shots/05-shared-message
+- tapOn: { id: read }
+- extendedWaitUntil: { visible: { id: save-order }, timeout: 15000 }
+- assertVisible: ".*Kasun Perera.*"
+- takeScreenshot: shots/06-form-filled
+- tapOn: { id: save-order }
+- extendedWaitUntil: { visible: { id: advance-status }, timeout: 15000 }
+- assertVisible: "Rs 1,700"
+- takeScreenshot: shots/07-order
+- tapOn: { id: advance-status }
+- assertVisible: { id: undo }
+- takeScreenshot: shots/08-ready
+- waitForAnimationToEnd
+- tapOn: { id: advance-status }
+- tapOn: { id: advance-status }
+- extendedWaitUntil: { visible: { id: ask-no }, timeout: 8000 }
+- takeScreenshot: shots/09-ask-balance
+- tapOn: { id: ask-no }
+- tapOn: { id: back }
+- tapOn: { id: tab-money }
+- extendedWaitUntil: { visible: { id: "debt-Kasun Perera" }, timeout: 8000 }
+- takeScreenshot: shots/10-debt
+- tapOn: { id: "pay-Kasun Perera" }
+- extendedWaitUntil: { visible: { id: amount }, timeout: 8000 }
+- takeScreenshot: shots/11-pay-keyboard
+- tapOn: { id: amount }
+- eraseText: 12
+- inputText: "700"
+- hideKeyboard
+- tapOn: { id: save }
+- extendedWaitUntil: { visible: "Rs 1,000", timeout: 8000 }
+- takeScreenshot: shots/12-part-paid
+- tapOn: { id: seg-profit }
+- assertVisible: "Rs 1,100"
+- takeScreenshot: shots/13-profit
+# Nothing is lost when the app is killed
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-money }, timeout: 30000 }
+- tapOn: { id: tab-money }
+- extendedWaitUntil: { visible: "Rs 1,000", timeout: 8000 }

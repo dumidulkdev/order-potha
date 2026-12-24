@@ -1,0 +1,34 @@
+appId: lk.orderpotha.app
+---
+- launchApp: { clearState: true, permissions: { all: allow } }
+- extendedWaitUntil: { visible: { id: start }, timeout: 60000 }
+- takeScreenshot: shots/01-welcome
+- tapOn: { id: lang-en }
+- tapOn: { id: shop }
+- inputText: Test Shop
+- hideKeyboard
+- tapOn: { id: start }
+- extendedWaitUntil: { visible: { id: tab-more }, timeout: 20000 }
+- takeScreenshot: shots/02-empty
+# A product with a stock count
+- tapOn: { id: tab-more }
+- tapOn: { id: go-products }
+- tapOn: { id: add-product }
+- tapOn: { id: pname }
+- inputText: Candle
+- tapOn: { id: price }
+- inputText: "850"
+- tapOn: { id: cost }
+- inputText: "300"
+- takeScreenshot: shots/03-product-keyboard
+- hideKeyboard
+- scrollUntilVisible: { element: { id: track } }
+- tapOn: { id: track }
+- scrollUntilVisible: { element: { id: count } }
+- tapOn: { id: count }
+- inputText: "10"
+- hideKeyboard
+- tapOn: { id: save }
+- assertVisible: "10 left"
+- takeScreenshot: shots/04-products
+- tapOn: { id: back }

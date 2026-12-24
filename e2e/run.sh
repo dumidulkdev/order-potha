@@ -1,15 +1,33 @@
 #!/usr/bin/env bash
-# Runs inside the CI emulator. Leaves screenshots and logs in shots/.
-mkdir -p shots
-adb install -r out/test.apk
+# Drives the real APK on an Android emulator (GitHub Actions). Screenshots and logs land in shots/.
+APP=lk.orderpotha.app; mkdir -p shots; status=0
+export MAESTRO_DRIVER_STARTUP_TIMEOUT=180000 MAESTRO_CLI_NO_ANALYTICS=1
+adb root; sleep 3; adb wait-for-device
+adb install -r out/test.apk || exit 1
 adb logcat -c
-status=0
-for f in e2e/*.yaml; do
-  [ -e "$f" ] || continue
-  MAESTRO_DRIVER_STARTUP_TIMEOUT=120000 maestro test --test-output-dir shots/raw "$f" 2>&1 | tee -a shots/maestro.txt
-  [ "${PIPESTATUS[0]}" = 0 ] || status=1
-done
-adb shell monkey -p lk.orderpotha.app -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
-adb exec-out screencap -p > shots/end.png
-adb logcat -d | grep -E "ReactNativeJS|AndroidRuntime|FATAL" | tail -200 > shots/logcat.txt
+flow() { echo "=== $1" | tee -a shots/result.txt; if maestro test "$1" 2>&1 | tee -a shots/maestro.txt | grep -E "COMPLETED|FAILED|Element|Assertion|not visible" | tail -4 | tee -a shots/result.txt; [ "${PIPESTATUS[0]}" = 0 ]; then echo PASS | tee -a shots/result.txt; else echo "FAIL $1" | tee -a shots/result.txt; adb exec-out screencap -p > "shots/fail-$(basename "$1" .yaml).png"; status=1; fi; }
+
+flow e2e/1-start.yaml
+adb shell "am start -a android.intent.action.SEND -t text/plain -n $APP/.MainActivity --es android.intent.extra.TEXT 'Name: Kasun Perera
+Phone: 077 123 4567
+Item: Candle x 2
+Date: tomorrow'"
+flow e2e/2-order.yaml
+flow e2e/3-typed.yaml
+
+# Reminders: are they queued, and does one really arrive? Move the clock to just before tomorrow's 07:30 summary.
+echo "=== alarms: $(adb shell dumpsys alarm | grep -c "$APP")" | tee -a shots/result.txt
+adb shell am force-stop com.google.android.apps.messaging 2>/dev/null
+adb shell input keyevent HOME; adb shell settings put global auto_time 0
+adb shell "date \$(date -d '+1 day' +%m%d)0729\$(date +%Y).50" ; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1
+for i in $(seq 1 24); do sleep 10; if adb shell dumpsys notification --noredact | grep -A40 "pkg=$APP" | grep -E "android.title|android.text" | tee /tmp/n.txt | grep -q .; then break; fi; done
+{ echo "=== notification after $((i*10))s"; cat /tmp/n.txt; } | tee -a shots/result.txt
+adb shell cmd statusbar expand-notifications; sleep 2; adb exec-out screencap -p > shots/notification.png; adb shell cmd statusbar collapse
+
+flow e2e/4-backup.yaml
+f=$(adb shell "ls /data/data/$APP/cache/order-potha-*.zip" | tr -d '\r' | head -1); adb exec-out "cat $f" > /tmp/backup.zip; adb shell input keyevent HOME
+{ echo "=== backup zip"; unzip -l /tmp/backup.zip; unzip -p /tmp/backup.zip data.json | head -c 600; echo; } | tee -a shots/result.txt
+adb push /tmp/backup.zip /sdcard/Download/backup.zip; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/backup.zip >/dev/null
+flow e2e/5-restore.yaml
+adb logcat -d | grep -E "ReactNativeJS|AndroidRuntime|FATAL| E Expo" | tail -200 > shots/logcat.txt
 exit $status

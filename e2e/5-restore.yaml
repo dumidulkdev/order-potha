@@ -1,0 +1,18 @@
+appId: lk.orderpotha.app
+---
+- launchApp: { clearState: true, permissions: { all: allow } }
+- extendedWaitUntil: { visible: { id: lang-en }, timeout: 60000 }
+- tapOn: { id: lang-en }
+- tapOn: "I have a backup"
+- waitForAnimationToEnd
+- takeScreenshot: shots/25-picker
+- runFlow:
+    when: { notVisible: "backup.zip" }
+    commands:
+      - tapOn: { text: "Show roots", optional: true }
+      - tapOn: { text: "Downloads", index: 0, optional: true }
+- tapOn: "backup.zip"
+- extendedWaitUntil: { visible: { id: tab-money }, timeout: 20000 }
+- takeScreenshot: shots/26-restored
+- tapOn: { id: tab-money }
+- extendedWaitUntil: { visible: "Rs 1,000", timeout: 8000 }

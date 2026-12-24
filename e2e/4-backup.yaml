@@ -1,0 +1,20 @@
+appId: lk.orderpotha.app
+---
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-more }, timeout: 30000 }
+- tapOn: { id: tab-more }
+- tapOn: { id: go-settings }
+- scrollUntilVisible: { element: { id: bank } }
+- tapOn: { id: bank }
+- inputText: BOC 0001234567
+- back
+- scrollUntilVisible: { element: { id: dark } }
+- tapOn: { id: dark }
+- takeScreenshot: shots/22-settings-dark
+- scrollUntilVisible: { element: { id: lang-si }, direction: UP }
+- tapOn: { id: lang-si }
+- scrollUntilVisible: { element: { id: backup }, direction: UP }
+- takeScreenshot: shots/23-settings-top
+- tapOn: { id: backup }
+- waitForAnimationToEnd
+- takeScreenshot: shots/24-share-backup

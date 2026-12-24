@@ -1,0 +1,47 @@
+appId: lk.orderpotha.app
+---
+- launchApp
+- extendedWaitUntil: { visible: { id: new-order }, timeout: 30000 }
+- tapOn: { id: new-order }
+- tapOn: { id: name }
+- inputText: Kas
+- takeScreenshot: shots/14-suggest
+- tapOn: { id: "pick-Kasun Perera" }
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "p-Candle" } }
+- tapOn: { id: "p-Candle" }
+- tapOn: { id: "p-Candle" }
+- scrollUntilVisible: { element: { id: other-day } }
+- tapOn: { id: quick-1 }
+- tapOn: { id: time }
+- tapOn: { id: time-ok }
+- scrollUntilVisible: { element: { id: advance } }
+- tapOn: { id: advance }
+- inputText: "500"
+- takeScreenshot: shots/15-advance-keyboard
+- hideKeyboard
+- tapOn: { id: save-order }
+- extendedWaitUntil: { visible: { id: message }, timeout: 15000 }
+- tapOn: { id: message }
+- extendedWaitUntil: { visible: { id: k-image }, timeout: 8000 }
+- takeScreenshot: shots/16-message
+- tapOn: { id: k-image }
+- takeScreenshot: shots/17-bill
+- tapOn: { id: send }
+- waitForAnimationToEnd
+- takeScreenshot: shots/18-share-bill
+- back
+- tapOn: { id: back }
+- tapOn: { id: menu }
+- tapOn: { id: cancel-order }
+- extendedWaitUntil: { visible: { id: ask-yes }, timeout: 8000 }
+- takeScreenshot: shots/19-cancel
+- tapOn: { id: ask-no }
+- tapOn: { id: back }
+- tapOn: { id: tab-orders }
+- tapOn: { id: toggle-cal }
+- takeScreenshot: shots/20-calendar
+- tapOn: { id: toggle-cal }
+- tapOn: { id: search-box }
+- inputText: candle
+- takeScreenshot: shots/21-search
