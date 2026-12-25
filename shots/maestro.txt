@@ -1,0 +1,293 @@
+Running on test
+ > Flow 1-start
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app" with clear state... COMPLETED
+Assert that id: start is visible... COMPLETED
+Take screenshot shots/01-welcome... COMPLETED
+Tap on id: lang-en... COMPLETED
+Tap on id: shop... COMPLETED
+Input text Test Shop... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: start... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Take screenshot shots/02-empty... COMPLETED
+Tap on id: tab-more... COMPLETED
+Tap on id: go-products... COMPLETED
+Tap on id: add-product... COMPLETED
+Tap on id: pname... COMPLETED
+Input text Candle... COMPLETED
+Tap on id: price... COMPLETED
+Input text 850... COMPLETED
+Tap on id: cost... COMPLETED
+Input text 300... COMPLETED
+Take screenshot shots/03-product-keyboard... COMPLETED
+Hide Keyboard... COMPLETED
+Scrolling DOWN until id: track is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: track... COMPLETED
+Scrolling DOWN until id: count is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: count... COMPLETED
+Input text 10... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: save... COMPLETED
+Assert that "10 left" is visible... COMPLETED
+Take screenshot shots/04-products... COMPLETED
+Tap on id: back... COMPLETED
+Running on test
+ > Flow 2-order
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Assert that id: read is visible... COMPLETED
+Take screenshot shots/05-shared-message... COMPLETED
+Tap on id: read... COMPLETED
+Assert that id: save-order is visible... COMPLETED
+Assert that ".*Kasun Perera.*" is visible... COMPLETED
+Take screenshot shots/06-form-filled... COMPLETED
+Tap on id: save-order... COMPLETED
+Assert that id: advance-status is visible... COMPLETED
+Assert that "Rs 1,700" is visible... COMPLETED
+Take screenshot shots/07-order... COMPLETED
+Tap on id: advance-status... COMPLETED
+Assert that "Handed over" is visible... COMPLETED
+Take screenshot shots/08-ready... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on id: advance-status... COMPLETED
+Tap on id: advance-status... COMPLETED
+Assert that id: ask-no is visible... COMPLETED
+Take screenshot shots/09-ask-balance... COMPLETED
+Tap on id: ask-no... COMPLETED
+Tap on id: back... COMPLETED
+Tap on id: tab-money... COMPLETED
+Assert that id: debt-Kasun Perera is visible... COMPLETED
+Take screenshot shots/10-debt... COMPLETED
+Tap on id: pay-Kasun Perera... COMPLETED
+Assert that id: amount is visible... COMPLETED
+Take screenshot shots/11-pay-keyboard... COMPLETED
+Tap on id: amount... COMPLETED
+Erase 12 characters... COMPLETED
+Input text 700... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: save... COMPLETED
+Assert that "Rs 1,000" is visible... COMPLETED
+Take screenshot shots/12-part-paid... COMPLETED
+Tap on id: seg-profit... COMPLETED
+Assert that "Rs 1,100" is visible... COMPLETED
+Take screenshot shots/13-profit... COMPLETED
+Stop lk.orderpotha.app... COMPLETED
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: tab-money is visible... COMPLETED
+Tap on id: tab-money... COMPLETED
+Assert that "Rs 1,000" is visible... COMPLETED
+Running on test
+ > Flow 3-typed
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: new-order is visible... COMPLETED
+Tap on id: new-order... COMPLETED
+Tap on id: name... COMPLETED
+Input text Kas... COMPLETED
+Take screenshot shots/14-suggest... COMPLETED
+Tap on id: pick-Kasun Perera... COMPLETED
+Hide Keyboard... COMPLETED
+Scrolling DOWN until id: p-Candle is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: p-Candle... COMPLETED
+Tap on id: p-Candle... COMPLETED
+Scrolling DOWN until id: other-day is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: quick-1... COMPLETED
+Tap on id: time... COMPLETED
+Tap on id: time-ok... COMPLETED
+Scrolling DOWN until id: advance is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: advance... COMPLETED
+Input text 500... COMPLETED
+Take screenshot shots/15-advance-keyboard... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: save-order... COMPLETED
+Assert that id: message is visible... COMPLETED
+Tap on id: message... COMPLETED
+Assert that id: k-image is visible... COMPLETED
+Take screenshot shots/16-message... COMPLETED
+Tap on id: k-image... COMPLETED
+Take screenshot shots/17-bill... COMPLETED
+Tap on id: send... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/18-share-bill... COMPLETED
+Press back... COMPLETED
+Tap on id: back... COMPLETED
+Tap on id: menu... COMPLETED
+Tap on id: cancel-order... COMPLETED
+Assert that id: ask-yes is visible... COMPLETED
+Take screenshot shots/19-cancel... COMPLETED
+Tap on id: ask-no... COMPLETED
+Tap on id: back... COMPLETED
+Tap on id: tab-orders... COMPLETED
+Tap on id: toggle-cal... COMPLETED
+Take screenshot shots/20-calendar... COMPLETED
+Tap on id: toggle-cal... COMPLETED
+Tap on id: search-box... COMPLETED
+Input text candle... COMPLETED
+Take screenshot shots/21-search... COMPLETED
+Running on test
+ > Flow 3b-photo
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Tap on id: tab-more... COMPLETED
+Tap on id: go-products... COMPLETED
+Tap on id: prod-Candle... COMPLETED
+Tap on id: gallery... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/27-gallery... COMPLETED
+Tap on ".*(Photo taken|cake).*", Index: 0... COMPLETED
+Assert that id: save is visible... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/28-product-photo... COMPLETED
+Tap on id: save... COMPLETED
+Assert that id: prod-Candle is visible... COMPLETED
+Take screenshot shots/29-products-photo... COMPLETED
+Tap on id: back... COMPLETED
+Tap on id: tab-orders... COMPLETED
+Tap on id: order-2... COMPLETED
+Tap on id: message... COMPLETED
+Assert that id: send is visible... COMPLETED
+Tap on id: send... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/30-whatsapp-missing... COMPLETED
+Running on test
+ > Flow 3c-camera
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: new-order is visible... COMPLETED
+Tap on id: new-order... COMPLETED
+Tap on id: name... COMPLETED
+Input text Photo Order... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: photo... COMPLETED
+Assert that "Take one now" is visible... COMPLETED
+Tap on "Take one now"... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on (Optional) "(NEXT|Next|While using the app)"... WARNED
+
+
+ Warning: Element not found: Text matching regex: (NEXT|Next|While using the app)
+Take screenshot shots/34-camera... COMPLETED
+Tap on id: .*shutter_button.*... COMPLETED
+Assert that id: .*done_button.* is visible... COMPLETED
+Tap on id: .*done_button.*... COMPLETED
+Assert that id: save-order is visible... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on id: save-order... COMPLETED
+Assert that id: advance-status is visible... COMPLETED
+Assert that "No price yet" is visible... COMPLETED
+Take screenshot shots/35-photo-order... COMPLETED
+Tap on id: advance-status... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on id: advance-status... COMPLETED
+Assert that "This order has no price" is visible... COMPLETED
+Take screenshot shots/39-no-price... COMPLETED
+Tap on id: ask-yes... COMPLETED
+Assert that id: save-order is visible... COMPLETED
+Running on test
+ > Flow 3d-files
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Tap on id: tab-more... COMPLETED
+Tap on id: go-settings... COMPLETED
+Tap on id: save-phone... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/36-folder... COMPLETED
+Tap on (Optional) "Documents"... COMPLETED
+Tap on (Optional) "Shop"... COMPLETED
+Tap on "(?i)use this folder"... COMPLETED
+Tap on "(?i)allow"... COMPLETED
+Assert that "Backup saved" is visible... COMPLETED
+Take screenshot shots/37-saved... COMPLETED
+Tap on id: csv... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/38-csv... COMPLETED
+Running on test
+ > Flow 4-backup
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Tap on id: tab-more... COMPLETED
+Tap on id: go-settings... COMPLETED
+Scrolling DOWN until id: bank is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: bank... COMPLETED
+Input text BOC 0001234567... COMPLETED
+Press back... COMPLETED
+Scrolling DOWN until id: dark is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: dark... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/22-settings-dark... COMPLETED
+Scrolling UP until id: lang-si is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: lang-si... COMPLETED
+Scrolling UP until id: backup is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot shots/23-settings-top... COMPLETED
+Tap on id: backup... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/24-share-backup... COMPLETED
+Running on test
+ > Flow 5-restore
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app" with clear state... COMPLETED
+Assert that id: lang-en is visible... COMPLETED
+Tap on id: lang-en... COMPLETED
+Tap on "I have a backup"... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/25-picker... COMPLETED
+Run flow when "backup.zip" is not visible...
+Run flow when "backup.zip" is not visible... SKIPPED
+Tap on "backup.zip"... COMPLETED
+Assert that id: tab-money is visible... COMPLETED
+Take screenshot shots/26-restored... COMPLETED
+Tap on id: tab-money... COMPLETED
+Assert that "Rs 1,000" is visible... COMPLETED
+Running on test
+ > Flow 6-lock
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Tap on id: tab-more... COMPLETED
+Tap on id: go-settings... COMPLETED
+Scrolling DOWN until id: lock is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: lock... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/31-lock-prompt... COMPLETED
+Input text 1234... COMPLETED
+Press Enter key... COMPLETED
+Wait for animation to end... COMPLETED
+Stop lk.orderpotha.app... COMPLETED
+Launch app "lk.orderpotha.app"... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/32-locked... COMPLETED
+Assert that id: tab-more is not visible... COMPLETED
+Input text 1234... COMPLETED
+Press Enter key... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Take screenshot shots/33-unlocked... COMPLETED

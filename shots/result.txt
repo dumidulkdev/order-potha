@@ -1,0 +1,81 @@
+=== e2e/1-start.yaml
+Tap on id: save... COMPLETED
+Assert that "10 left" is visible... COMPLETED
+Take screenshot shots/04-products... COMPLETED
+Tap on id: back... COMPLETED
+PASS
+=== e2e/2-order.yaml
+Launch app "lk.orderpotha.app"... COMPLETED
+Assert that id: tab-money is visible... COMPLETED
+Tap on id: tab-money... COMPLETED
+Assert that "Rs 1,000" is visible... COMPLETED
+PASS
+=== e2e/3-typed.yaml
+Tap on id: toggle-cal... COMPLETED
+Tap on id: search-box... COMPLETED
+Input text candle... COMPLETED
+Take screenshot shots/21-search... COMPLETED
+PASS
+=== e2e/3b-photo.yaml
+Assert that id: send is visible... COMPLETED
+Tap on id: send... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/30-whatsapp-missing... COMPLETED
+PASS
+=== e2e/3c-camera.yaml
+Assert that "This order has no price" is visible... COMPLETED
+Take screenshot shots/39-no-price... COMPLETED
+Tap on id: ask-yes... COMPLETED
+Assert that id: save-order is visible... COMPLETED
+PASS
+=== e2e/3d-files.yaml
+Take screenshot shots/37-saved... COMPLETED
+Tap on id: csv... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/38-csv... COMPLETED
+PASS
+=== saved on phone / csv
+/sdcard/Documents:
+total 8
+drwxrws--- 2 u0_a188 media_rw 4096 2026-12-25 06:42 Shop
+
+/sdcard/Documents/Shop:
+total 52
+-rw-rw---- 1 u0_a188 media_rw 46307 2026-12-25 06:42 order-potha-2026-12-25.zip
+﻿No,Due,Time,Status,Name,Phone,Address,Items,Delivery,Discount,Total,Paid,Balance,Note
+1,2026-12-26,,done,Kasun Perera,077 123 4567,,Candle × 2,0,0,1700,700,1000,
+2,2026-12-26,10:00,new,Kasun Perera,077 123 4567,,Candle × 2,0,0,1700,500,1200,
+3,2026-12-25,,ready,Photo Order,,,,0,0,0,0,0,=== alarms: 14
+Sat Dec 26 07:29:40 +0530 2026
+=== notification after 80s
+                android.title=String (1 order due today)
+                android.title=String (1 order tomorrow)
+                android.title=String (1 order due today)
+=== e2e/4-backup.yaml
+Take screenshot shots/23-settings-top... COMPLETED
+Tap on id: backup... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot shots/24-share-backup... COMPLETED
+PASS
+=== backup zip
+Archive:  /tmp/backup.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     2570  2026-12-26 07:31   data.json
+    24781  2026-12-26 07:31   photos/my2apm73-obv3orflzt02.jpg
+    20304  2026-12-26 07:31   photos/my2any1c-78kpwq8r3qt9.jpg
+---------                     -------
+    47655                     3 files
+{"app":"order-potha","version":1,"at":1798250498495,"records":[{"id":"settings","kind":"settings","updatedAt":1798250498484,"shop":"Test Shop","phone":"","bank":"BOC 0001234567","lang":"si","theme":"dark","remind":true,"morning":"07:30","evening":"19:00","lock":false,"welcomed":true,"lastBackup":1798161176270},{"id":"my2akcjc-b4ub4wdczxzj","kind":"product","updatedAt":1798161058184,"name":"Candle","price":850,"cost":300,"track":true,"low":3,"photo":"my2any1c-78kpwq8r3qt9"},{"id":"my2akcjp-6syinlvjgkb4","kind":"stock","updatedAt":1798160887429,"productId":"my2akcjc-b4ub4wdczxzj","delta":10,"not
+=== e2e/5-restore.yaml
+Assert that id: tab-money is visible... COMPLETED
+Take screenshot shots/26-restored... COMPLETED
+Tap on id: tab-money... COMPLETED
+Assert that "Rs 1,000" is visible... COMPLETED
+PASS
+=== e2e/6-lock.yaml
+Input text 1234... COMPLETED
+Press Enter key... COMPLETED
+Assert that id: tab-more is visible... COMPLETED
+Take screenshot shots/33-unlocked... COMPLETED
+PASS
