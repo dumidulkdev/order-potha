@@ -38,7 +38,7 @@ adb shell cmd statusbar expand-notifications; sleep 2; adb exec-out screencap -p
 flow e2e/4-backup.yaml
 f=$(adb shell "ls /data/data/$APP/cache/order-potha-*.zip" | tr -d '\r' | head -1); [ -n "$f" ] && adb exec-out "cat $f" > /tmp/backup.zip; adb shell input keyevent HOME
 { echo "=== backup zip"; unzip -l /tmp/backup.zip; unzip -p /tmp/backup.zip data.json | head -c 600; echo; } | tee -a shots/result.txt
-adb push /tmp/backup.zip /sdcard/Download/backup.zip; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/backup.zip >/dev/null
+adb shell "am force-stop com.google.android.documentsui; pm clear com.google.android.documentsui" >/dev/null; adb push /tmp/backup.zip /sdcard/Download/backup.zip; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/backup.zip >/dev/null
 flow e2e/5-restore.yaml
 adb shell locksettings set-pin 1234; adb shell input keyevent 82
 flow e2e/6-lock.yaml

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { StatusBar } from 'expo-status-bar';
 import { attempt, Btn, Chip, failed, Field, Row, T, toast } from '../ui/kit';
 import { HeroBg, Parcels } from '../ui/parts';
 import { useTheme } from '../ui/theme';
@@ -15,7 +14,6 @@ export default function Welcome() {
   const restore = async () => { try { const n = await restoreBackup(); if (n === null) return; setSettings({ welcomed: true }); toast(L('Backup එක ආවා', 'Backup restored')); } catch (e) { failed(e); } };
   return (
     <KeyboardAwareScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ flexGrow: 1, paddingBottom: i.bottom + 24 }} keyboardShouldPersistTaps="handled" bottomOffset={110}>
-      <StatusBar style="light" />
       <View style={{ height: h, borderBottomLeftRadius: 44, borderBottomRightRadius: 44, overflow: 'hidden', paddingTop: i.top + 22, paddingHorizontal: 24 }}><HeroBg w={w} h={h} r={0} a={t.heroA} b={t.heroB} />
         <T v="xxl" w="b" style={{ color: '#fff', fontSize: 38, lineHeight: 50 }}>{L('පොත වෙනුවට\nphone එක.', 'Your order book,\non your phone.')}</T><View style={{ alignItems: 'flex-end', marginTop: 4 }}><Parcels size={196} /></View></View>
       <View style={{ padding: 24, gap: 18, flex: 1 }}>

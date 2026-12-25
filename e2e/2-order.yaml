@@ -12,7 +12,7 @@ appId: lk.orderpotha.app
 - assertVisible: "Rs 1,700"
 - takeScreenshot: shots/07-order
 - tapOn: { id: advance-status }
-- assertVisible: { id: undo }
+- extendedWaitUntil: { visible: "Handed over", timeout: 15000 }
 - takeScreenshot: shots/08-ready
 - waitForAnimationToEnd
 - tapOn: { id: advance-status }
