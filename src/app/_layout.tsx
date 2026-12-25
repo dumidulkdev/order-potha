@@ -36,7 +36,7 @@ export default function Root() {
   useEffect(() => { if (ready || err) SplashScreen.hideAsync().catch(() => {}); }, [ready, err]);
   useEffect(() => { SystemUI.setBackgroundColorAsync(t.bg).catch(() => {}); }, [t.bg]);
   // Android can put the old icon colour back while the screens repaint, so say it again once they have settled.
-  useEffect(() => { const k = [60, 600].map(ms => setTimeout(() => StatusBar.setStyle(t.dark ? 'light' : 'dark'), ms)); return () => k.forEach(clearTimeout); }, [t.dark, s.welcomed]);
+  useEffect(() => { const k = [60, 600].map(ms => setTimeout(() => StatusBar.setStyle(t.dark || !s.welcomed ? 'light' : 'dark'), ms)); return () => k.forEach(clearTimeout); }, [t.dark, s.welcomed]);
   useEffect(() => { if (locked) unlock(); }, [locked]);
   useEffect(() => { const a = AppState.addEventListener('change', x => { if (x === 'background') left.current = Date.now(); else if (x === 'active' && left.current && getSnap().s.lock && Date.now() - left.current > 60000) setLocked(true); }); return () => a.remove(); }, []);
   useEffect(() => { const a = startReminders(); const b = onNotificationTap(id => { if (getSnap().data.order.some(o => o.id === id)) router.push(`/order/${id}`); }); return () => { a(); b(); }; }, []);

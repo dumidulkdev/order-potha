@@ -3,6 +3,8 @@
 APP=lk.orderpotha.app; mkdir -p shots; status=0
 export MAESTRO_DRIVER_STARTUP_TIMEOUT=180000 MAESTRO_CLI_NO_ANALYTICS=1
 adb root; sleep 3; adb wait-for-device
+adb shell settings put global hide_error_dialogs 1   # a slow emulator launcher must not cover the app
+adb shell input keyevent HOME; sleep 20
 adb shell cmd alarm set-timezone Asia/Colombo
 adb push assets/icon.png /sdcard/Pictures/cake.png; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/cake.png >/dev/null
 adb install -r out/test.apk || exit 1
@@ -34,7 +36,7 @@ for i in $(seq 1 24); do sleep 10; if adb shell dumpsys notification --noredact 
 adb shell cmd statusbar expand-notifications; sleep 2; adb exec-out screencap -p > shots/notification.png; adb shell cmd statusbar collapse
 
 flow e2e/4-backup.yaml
-f=$(adb shell "ls /data/data/$APP/cache/order-potha-*.zip" | tr -d '\r' | head -1); adb exec-out "cat $f" > /tmp/backup.zip; adb shell input keyevent HOME
+f=$(adb shell "ls /data/data/$APP/cache/order-potha-*.zip" | tr -d '\r' | head -1); [ -n "$f" ] && adb exec-out "cat $f" > /tmp/backup.zip; adb shell input keyevent HOME
 { echo "=== backup zip"; unzip -l /tmp/backup.zip; unzip -p /tmp/backup.zip data.json | head -c 600; echo; } | tee -a shots/result.txt
 adb push /tmp/backup.zip /sdcard/Download/backup.zip; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/backup.zip >/dev/null
 flow e2e/5-restore.yaml
